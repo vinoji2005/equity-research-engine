@@ -9,7 +9,10 @@ description = "Research engine for Indian listed equities. Computes; never trade
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = []
+dependencies = ["pydantic>=2.7", "yfinance>=0.2.40"]
+
+[project.scripts]
+equity-research = "equity_research.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
@@ -27,3 +30,7 @@ target-version = "py311"
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["yfinance", "yfinance.*"]
+ignore_missing_imports = true
