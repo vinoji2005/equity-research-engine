@@ -4,7 +4,9 @@ from equity_research import cli
 from equity_research.providers import ProviderError
 
 
-def test_snapshot_error_exits_nonzero(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+def test_snapshot_error_exits_nonzero(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
     def fail(self: object, ticker: str) -> None:
         raise ProviderError("no network")
 

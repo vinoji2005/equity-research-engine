@@ -7,7 +7,10 @@ from equity_research.providers import ProviderError, YFinanceProvider
 
 st.set_page_config(page_title="Equity Research Engine", layout="wide")
 st.title("Equity Research Engine")
-st.caption("Research only. Figures come from yfinance and are not filing-verified. Not investment advice.")
+st.caption(
+    "Educational only. Figures come from yfinance and are not filing-verified. Not investment advice; "
+    "consult a SEBI-registered investment adviser."
+)
 
 ticker = st.text_input("NSE ticker", value="RELIANCE.NS", help="Add the .NS suffix, e.g. TCS.NS")
 

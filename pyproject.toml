@@ -9,10 +9,11 @@ description = "Research engine for Indian listed equities. Computes; never trade
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-dependencies = ["pydantic>=2.7", "yfinance>=0.2.40"]
+dependencies = ["pydantic>=2.7", "yfinance>=0.2.40", "mcp>=1.2,<2"]
 
 [project.scripts]
 equity-research = "equity_research.cli:main"
+equity-research-mcp = "equity_research.mcp_server:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
